@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#251024">
+  <meta name="description" content="Chega mais, vamos conversar.">
+  <title>Um oi seu? 💗</title>
+  <style>
+    :root {
+      --night: #251024;
+      --night2: #3b1530;
+      --pink: #ff4f9a;
+      --pink2: #ff86b9;
+      --white: #fff8fc;
+      --telegram: #229ed9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      padding: max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255,79,154,.27), transparent 29%),
+        radial-gradient(circle at 10% 85%, rgba(255,134,185,.18), transparent 30%),
+        linear-gradient(145deg, #1c0c20 0%, #35122f 53%, #50152f 100%);
+    }
+    .glow {
+      position: fixed;
+      width: 250px; height: 250px;
+      border-radius: 50%;
+      background: rgba(255,79,154,.14);
+      filter: blur(65px);
+      pointer-events: none;
+    }
+    .glow.one { top: -100px; right: -90px; }
+    .glow.two { bottom: -130px; left: -100px; background: rgba(255,134,185,.13); }
+    main {
+      position: relative;
+      width: min(100%, 470px);
+      padding: clamp(24px, 7vw, 38px) clamp(20px, 6vw, 34px) 27px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(78,35,67,.94), rgba(42,18,43,.96));
+      box-shadow: 0 28px 80px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.1);
+      text-align: center;
+      overflow: hidden;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, #ff4f9a, #ffb0d0, #229ed9);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,134,185,.32);
+      border-radius: 999px;
+      background: rgba(255,79,154,.1);
+      color: #ffc2dc;
+      font-size: .72rem;
+      font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .tag i {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #57e3a1;
+      box-shadow: 0 0 12px #57e3a1;
+    }
+    h1 {
+      margin: 25px 0 12px;
+      font-size: clamp(2.55rem, 11vw, 4rem);
+      line-height: .96;
+      letter-spacing: -.075em;
+      font-weight: 950;
+    }
+    h1 span {
+      display: block;
+      margin-top: 8px;
+      color: var(--pink2);
+      text-shadow: 0 5px 28px rgba(255,79,154,.28);
+    }
+    .sub {
+      max-width: 330px;
+      margin: 0 auto 24px;
+      color: #e9cbdc;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .conversation {
+      margin: 0 auto 24px;
+      padding: 17px;
+      max-width: 350px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 22px;
+      background: rgba(16,8,22,.34);
+      text-align: left;
+    }
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+    .avatar {
+      width: 43px; height: 43px;
+      display: grid; place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ff9ac4, #d93b83);
+      font-size: 23px;
+      box-shadow: 0 5px 16px rgba(255,79,154,.22);
+    }
+    .person strong { display: block; font-size: .96rem; }
+    .person small { color: #bfa0b4; font-size: .75rem; }
+    .bubble {
+      width: fit-content;
+      max-width: 94%;
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 5px 17px 17px 17px;
+      background: #fff0f6;
+      color: #51233e;
+      font-size: .92rem;
+      line-height: 1.45;
+      box-shadow: 0 5px 17px rgba(0,0,0,.12);
+    }
+    .bubble b { color: #d52e79; }
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 5px 1px 0;
+      border-radius: 50%;
+      background: #57e3a1;
+      box-shadow: 0 0 9px rgba(87,227,161,.75);
+    }
+    .typing-label {
+      margin-top: 13px;
+      color: #ff9fc7;
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+    .live-bubble {
+      min-height: 74px;
+      width: 100%;
+      max-width: 100%;
+      margin-top: 7px;
+      padding: 14px 15px 25px;
+      position: relative;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+    .cursor {
+      display: inline-block;
+      margin-left: 2px;
+      color: #d52e79;
+      animation: blink .75s steps(1) infinite;
+    }
+    .message-time {
+      position: absolute;
+      right: 12px;
+      bottom: 7px;
+      color: #a87990;
+      font-size: .64rem;
+      font-weight: 600;
+    }
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: fit-content;
+      margin: 10px 0 0 auto;
+      padding: 9px 12px;
+      border-radius: 14px 4px 14px 14px;
+      background: rgba(255,255,255,.11);
+    }
+    .typing-indicator i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff9fc7;
+      animation: dot 1s ease-in-out infinite;
+    }
+    .typing-indicator i:nth-child(2) { animation-delay: .15s; }
+    .typing-indicator i:nth-child(3) { animation-delay: .3s; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes dot { 0%,60%,100% { transform: translateY(0); opacity: .55; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .prompt {
+      margin: 0 0 11px;
+      color: #ffc0da;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .cta {
+      min-height: 76px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 13px 17px;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6474 0%, #f3264f 56%, #c81035 100%);
+      box-shadow: 0 7px 0 #9e102b, 0 16px 30px rgba(230,25,65,.32), inset 0 1px 0 rgba(255,255,255,.42);
+      text-decoration: none;
+      text-align: left;
+      transition: transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+      animation: breathe 2.7s ease-in-out infinite;
+    }
+    .cta:active { transform: translateY(5px); box-shadow: 0 2px 0 #9e102b, 0 8px 18px rgba(230,25,65,.25); }
+    .plane {
+      flex: 0 0 47px;
+      width: 47px; height: 47px;
+      display: grid; place-items: center;
+      border-radius: 15px;
+      background: rgba(255,255,255,.19);
+      border: 1px solid rgba(255,255,255,.28);
+      font-size: 25px;
+    }
+    .copy { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+    .copy strong { font-size: clamp(1rem, 4vw, 1.15rem); font-weight: 950; }
+    .copy small { font-size: .72rem; opacity: .94; }
+    .chev { font-size: 27px; font-weight: 900; }
+    .bottom {
+      margin: 21px 0 0;
+      color: #c6a6ba;
+      font-size: .76rem;
+      line-height: 1.5;
+    }
+    .bottom b { color: #ff9fc7; }
+    @keyframes breathe {
+      0%,100% { filter: brightness(1); }
+      50% { filter: brightness(1.09); }
+    }
+    @media (max-width: 370px) {
+      main { padding-inline: 17px; border-radius: 25px; }
+      .conversation { padding: 13px; }
+      .cta { gap: 8px; padding-inline: 12px; }
+      .plane { flex-basis: 41px; width: 41px; height: 41px; }
+      .copy small { font-size: .66rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main>
+    <div class="tag"><i></i> espaço aberto para um oi</div>
+    <h1>Ei, você! <span>Vamos conversar? 💗</span></h1>
+    <p class="sub">Passei aqui só pra te fazer um convite: vem trocar uma ideia comigo. Prometo receber seu oi com carinho. ✨</p>
+
+    <section class="conversation live-chat" aria-label="Mensagem sendo escrita">
+      <div class="person">
+        <div class="avatar">💕</div>
+        <div><strong>Jhenifer</strong><small><span class="online-dot"></span> online agora</small></div>
+      </div>
+      <div class="typing-label">Jhenifer está escrevendo...</div>
+      <div class="bubble live-bubble">
+        <span id="typed-message" aria-live="polite"></span><span class="cursor" aria-hidden="true">▋</span>
+        <span class="message-time">agora</span>
+      </div>
+      <div class="typing-indicator" aria-label="Digitando">
+        <i></i><i></i><i></i>
+      </div>
+    </section>
+
+    <p class="prompt">👇 Comece nossa conversa por aqui 👇</p>
+    <a class="cta" href="https://jhenifer.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir conversa">
+      <span class="plane" aria-hidden="true"></span>
+      <span class="copy"><strong>MANDAR UM OI</strong><small>Clique no botão abaixo para conversar</small></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <p class="bottom">💗 <b>Sem complicação, sem pressão.</b><br>É só chegar e dizer oi!</p>
+  </main>
+
+  <script>
+    (() => {
+      const target = document.getElementById("typed-message");
+      if (!target) return;
+      const message = "Oi, quer me conhecer melhor? Tenho algo pra te mostrar 💗";
+      let index = 0;
+      const typeNext = () => {
+        if (index < message.length) {
+          target.textContent += message.charAt(index);
+          index += 1;
+          window.setTimeout(typeNext, message.charAt(index - 1) === " " ? 105 : 58);
+        } else {
+          const cursor = document.querySelector(".cursor");
+          if (cursor) cursor.style.display = "none";
+          const label = document.querySelector(".typing-label");
+          if (label) label.textContent = "Jhenifer enviou uma mensagem";
+          const indicator = document.querySelector(".typing-indicator");
+          if (indicator) indicator.style.display = "none";
+        }
+      };
+      window.setTimeout(typeNext, 850);
+    })();
+  </script>
+\n</body>
+</html>
